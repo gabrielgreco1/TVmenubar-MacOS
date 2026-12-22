@@ -65,6 +65,8 @@ The app needs an IPv4 address. Hostnames and IPv6 addresses are not supported ye
 
 If macOS asks for Local Network access, allow it. Discovery may not work on guest networks or networks with device isolation. In that case, enter the IP address manually.
 
+Pairing uses a generic unsigned registration manifest and the TV’s on-screen approval, without the deprecated LG test identity rejected by newer firmware. Requested remote permissions include keyboard, pointer, and app-list access; the TV may deny privileged features such as picture settings or firmware information.
+
 Pairing uses encrypted WebSocket connections on port 3001. The TV certificate fingerprint and pairing key are stored in your Mac's Keychain. The app refuses a TV whose certificate has changed. To pair again after you have confirmed the TV is the same device, use **Forget pairing** in Settings.
 
 The project ships with no TV address, device name, model, MAC address, or pairing key.

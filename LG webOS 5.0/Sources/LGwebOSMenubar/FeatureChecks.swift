@@ -28,14 +28,21 @@ enum FeatureChecks {
         guard let registrationURL = AppResources.bundle.url(forResource: "registration", withExtension: "json"),
               let registration = try JSONSerialization.jsonObject(with: Data(contentsOf: registrationURL)) as? [String: Any],
               let manifest = registration["manifest"] as? [String: Any],
-              let signatures = manifest["signatures"] as? [[String: Any]],
               let permissions = manifest["permissions"] as? [String] else {
             throw RemoteError.message("The packaged pairing manifest is missing or invalid")
         }
         try equal(registration["pairingType"] as? String, "PROMPT")
         try truth(registration["client-key"] == nil)
         try truth(permissions.contains("LAUNCH"))
-        try truth(signatures.contains { !($0["signature"] as? String ?? "").isEmpty })
+        // Pair as a generic remote with TV-approved permissions, without claiming
+        // the deprecated LG test identity or its privileged signed permissions.
+        try truth(manifest["signatures"] == nil)
+        try truth(manifest["signed"] == nil)
+        try truth(permissions.contains("CONTROL_MOUSE_AND_KEYBOARD"))
+        try truth(permissions.contains("CONTROL_INPUT_TEXT"))
+        try truth(permissions.contains("READ_INSTALLED_APPS"))
+        try truth(!permissions.contains("TEST_SECURE"))
+        try truth(!permissions.contains("UPDATE_FROM_REMOTE_APP"))
         guard let catalogURL = AppResources.bundle.url(forResource: "app-catalog", withExtension: "json") else {
             throw RemoteError.message("The packaged app catalog is missing")
         }
